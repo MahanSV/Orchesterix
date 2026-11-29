@@ -180,7 +180,7 @@ api.get(
 );
 
 api.patch(
-  '/',
+  '/:id',
   {
     tags: ['Users'],
     request: {
