@@ -1,6 +1,7 @@
 import express from 'express';
 import authenticate from "#middlewares/authenticityMiddlewares/authentication.ts";
 import validate from "#middlewares/validation.ts";
+import { createApiRouter } from '#webhost/docs/openApiRouter.ts';
 import { z } from 'zod';
 import {
   changeRequestStatusByAdminSchema,
