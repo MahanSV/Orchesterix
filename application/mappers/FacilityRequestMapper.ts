@@ -25,6 +25,13 @@ export class FacilityRequestMapper {
     };
   };
 
+  /**
+    TODO:
+       We need another method that, when duplicate records from
+      `FacilityTemplate` are encountered, deletes all of them and returns a
+       single `FacilityTemplate` object containing the relevant fields.
+  */
+
   public static toDTOList(entities: FacilityRequestDTO[]) {
     entities.map(entity => this.toDTO(entity));
   };
