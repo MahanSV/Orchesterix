@@ -16,6 +16,7 @@ export class BankAccountFacilityFactory {
       value: command.value,
       bankAccountId: command.bankAccountId,
       facilityFieldId: command.facilityFieldId,
+      facilityRequestId: command.facilityRequestId,
       createdAt: command.createdAt || new Date(),
       updatedAt: command.updatedAt || new Date(),
     });

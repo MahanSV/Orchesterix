@@ -1,6 +1,7 @@
 import { z } from 'zod';
 import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
 import { ticketDTOSchema } from '#webhost/validators/ticket.ts';
+import { facilityRequestDTOSchema } from '#webhost/validators/facilityRequest.ts';
 
 extendZodWithOpenApi(z);
 
@@ -43,6 +44,9 @@ const staffDTOSchema = z.object({
   createdAt: z.date(),
   updatedAt: z.date(),
   ticket: z.lazy((): z.ZodType => ticketDTOSchema)
+    .nullable()
+    .optional(),
+  facilityRequests: z.lazy((): z.ZodType => facilityRequestDTOSchema)
     .nullable()
     .optional(),
 }).openapi('staffDTOSchema');

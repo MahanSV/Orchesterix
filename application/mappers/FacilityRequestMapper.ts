@@ -2,6 +2,7 @@ import FacilityRequest from '#models/FacilityRequest.ts';
 import { FacilityRequestDTO } from '#application/dto/FacilityRequestDTO.ts';
 import { UserMapper } from '#application/mappers/UserMapper.ts';
 import { StaffMapper } from '#application/mappers/StaffMapper.ts';
+import { BankAccountFacilityMapper } from '#application/mappers/BankAccountFacilityMapper.ts';
 
 
 export class FacilityRequestMapper {
@@ -20,6 +21,7 @@ export class FacilityRequestMapper {
       staffId: entity.staffId,
       user: entity.user ? UserMapper.toDTO(entity.user) : undefined,
       staff: entity.staff ? StaffMapper.toDTO(entity.staff) : undefined,
+      bankAccountFacilities: entity.bankAccountFacilities ? BankAccountFacilityMapper.toDTOList(entity.bankAccountFacilities) : undefined,
     };
   };
 

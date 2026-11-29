@@ -2,6 +2,7 @@ import BaseModel from '#models/base/baseModel.ts';
 import User, { UserSnapshotParams } from '#models/User.ts';
 import Staff, { StaffSnapshotParams } from '#models/Staff.ts';
 import { FacilityRequestStatus } from '#domain/enums/facilityRequest.ts';
+import BankAccountFacility, { BankAccountFacilitySnapshotParams } from '#models/BankAccountFacility.ts';
 
 
 export interface FacilityRequestConstructorParams {
@@ -26,6 +27,7 @@ export interface FacilityRequestSnapshotParams {
   staffId?: string;
   user?: UserSnapshotParams;
   staff?: StaffSnapshotParams;
+  bankAccountFacilities?: BankAccountFacilitySnapshotParams[];
 }
 
 class FacilityRequest extends BaseModel {
@@ -38,6 +40,7 @@ class FacilityRequest extends BaseModel {
   private _staffId?: string;
   private _user?: User;
   private _staff?: Staff;
+  private _bankAccountFacilities?: BankAccountFacility[];
 
   constructor() {
     super();
@@ -74,6 +77,7 @@ class FacilityRequest extends BaseModel {
     facilityRequest.staffId = snapshot.staffId;
     facilityRequest.user = snapshot.user && User.createFromSnapshot(snapshot.user);
     facilityRequest.staff = snapshot.staff && Staff.createFromSnapshot(snapshot.staff);
+    facilityRequest.bankAccountFacilities = snapshot.bankAccountFacilities && snapshot.bankAccountFacilities.map(data => BankAccountFacility.createFromSnapshot(data));
 
     return facilityRequest;
   };
@@ -140,6 +144,13 @@ class FacilityRequest extends BaseModel {
   public set staff(value) {
     this._staff = value;
   };
+
+  public get bankAccountFacilities() {
+    return this._bankAccountFacilities;
+  };
+  public set bankAccountFacilities(value) {
+    this._bankAccountFacilities = value;
+  }
 }
 
 export default FacilityRequest;

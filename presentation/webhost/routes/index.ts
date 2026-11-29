@@ -7,6 +7,7 @@ import userInqueryRouter from '#routes/userInquery.ts';
 import fileRouter from '#routes/file.ts';
 import FacilitiesCategoryRouter from '#routes/facilitiesCategory.ts';
 import bankAccountFacilityRouter from '#routes/bankAccountFacility.ts';
+import facilityRequestRouter from '#routes/facilityRequest.ts';
 
 // @ts-ignore
 const router = express.Router();
@@ -44,6 +45,10 @@ const routes = [
     path: '/bankAccountFacility',
     source: bankAccountFacilityRouter
   },
+  {
+    path: '/facilityRequest',
+    source: facilityRequestRouter
+  }
 ];
 
 routes.forEach((route) => {

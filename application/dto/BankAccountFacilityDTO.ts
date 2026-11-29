@@ -1,5 +1,6 @@
 import { BankAccountDTO } from '#application/dto/BankAccountDTO.ts';
 import { FacilityFieldDTO } from '#application/dto/FacilityFieldDTO.ts';
+import { FacilityRequestDTO } from '#application/dto/FacilityRequestDTO.ts';
 
 
 export interface BankAccountFacilityDTO {
@@ -9,8 +10,10 @@ export interface BankAccountFacilityDTO {
   updatedAt: Date;
   bankAccountId: string;
   facilityFieldId: string;
+  facilityRequestId: string;
   bankAccount?: BankAccountDTO;
   facilityField?: FacilityFieldDTO;
+  facilityRequest?: FacilityRequestDTO;
 }
 
 export interface BankAccountFacilityFilterDTO {

@@ -1,6 +1,7 @@
 import BaseModel from '#models/base/baseModel.ts';
 import BankAccount, {BankAccountSnapshotParams} from "#models/BankAccount.ts";
 import FacilityField, { FacilityFieldSnapshotParams } from '#models/FacilityField.ts';
+import FacilityRequest, { FacilityRequestSnapshotParams } from '#models/FacilityRequest.ts';
 
 export interface BankAccountFacilityConstructorParams {
     id: string;
@@ -9,6 +10,7 @@ export interface BankAccountFacilityConstructorParams {
     updatedAt: Date;
     bankAccountId: string;
     facilityFieldId: string;
+    facilityRequestId: string;
 }
 
 export interface BankAccountFacilitySnapshotParams {
@@ -18,8 +20,10 @@ export interface BankAccountFacilitySnapshotParams {
     updatedAt: Date;
     bankAccountId: string;
     facilityFieldId: string;
+    facilityRequestId: string;
     bankAccount?: BankAccountSnapshotParams;
     facilityField?: FacilityFieldSnapshotParams;
+    facilityRequest?: FacilityRequestSnapshotParams;
 }
 
 class BankAccountFacility extends BaseModel {
@@ -28,8 +32,10 @@ class BankAccountFacility extends BaseModel {
     private _updatedAt!: Date;
     private _bankAccountId!: string;
     private _facilityFieldId!: string;
+    private _facilityRequestId!: string;
     private _bankAccount?: BankAccount;
     private _facilityField?: FacilityField;
+    private _facilityRequest?: FacilityRequest;
 
     constructor() {
       super();
@@ -47,6 +53,7 @@ class BankAccountFacility extends BaseModel {
         bankAccountFacility.updatedAt = params.updatedAt;
         bankAccountFacility.bankAccountId = params.bankAccountId;
         bankAccountFacility.facilityFieldId = params.facilityFieldId;
+        bankAccountFacility.facilityRequestId = params.facilityRequestId;
 
         return bankAccountFacility;
     };
@@ -59,8 +66,10 @@ class BankAccountFacility extends BaseModel {
         bankAccountFacility.updatedAt = snapshot.updatedAt;
         bankAccountFacility.bankAccountId = snapshot.bankAccountId;
         bankAccountFacility.facilityFieldId = snapshot.facilityFieldId;
+        bankAccountFacility.facilityRequestId = snapshot.facilityRequestId;
         bankAccountFacility.bankAccount = snapshot.bankAccount && BankAccount.createFromSnapshot(snapshot.bankAccount);
         bankAccountFacility.facilityField = snapshot.facilityField && FacilityField.createFromSnapshot(snapshot.facilityField);
+        bankAccountFacility.facilityRequest = snapshot.facilityRequest && FacilityRequest.createFromSnapshot(snapshot.facilityRequest);
 
         return bankAccountFacility;
     };
@@ -100,6 +109,13 @@ class BankAccountFacility extends BaseModel {
         this._facilityFieldId = value;
     };
 
+    public get facilityRequestId() {
+      return this._facilityRequestId;
+    };
+    public set facilityRequestId(value) {
+      this._facilityRequestId = value;
+    };
+
     public get bankAccount() {
         return this._bankAccount;
     };
@@ -112,6 +128,13 @@ class BankAccountFacility extends BaseModel {
     };
     public set facilityField(value) {
         this._facilityField = value;
+    };
+
+    public get facilityRequest() {
+      return this._facilityRequest;
+    };
+    public set facilityRequest(value) {
+      this._facilityRequest = value;
     };
 }
 
