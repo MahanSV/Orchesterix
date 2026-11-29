@@ -3,6 +3,7 @@ import User from "#domain/models/User.ts";
 import { BankAccountMapper } from '#application/mappers/BankAccountMapper.ts';
 import { TicketMapper } from '#application/mappers/TicketMapper.ts';
 import { UserInqueryMapper } from '#application/mappers/UserInqueryMapper.ts';
+import { FacilityRequestMapper } from '#application/mappers/FacilityRequestMapper.ts';
 
 
 export class UserMapper {
@@ -23,6 +24,7 @@ export class UserMapper {
                   bankAccounts: entity.bankAccounts ? BankAccountMapper.toDTOList(entity.bankAccounts) : undefined,
                   tickets: entity.tickets ? TicketMapper.toDTOList(entity.tickets) : undefined,
                   userInqueries: entity.userInqueries ? UserInqueryMapper.toDTO(entity.userInqueries) : undefined,
+                  facilityRequests: entity.facilityRequests ? FacilityRequestMapper.toDTOList(entity.facilityRequests) : undefined,
                 };
         };
         /**

@@ -20,6 +20,10 @@ import { BankAccountFacilityFactory } from '#domain/factories/BankAccountFacilit
 import FacilityField from '#models/FacilityField.ts';
 import { detectStringType } from '#substructure/utils/detectStringType.ts';
 import { FacilityType } from '#seeds/facilitiesSeed.ts';
+import { FacilityRequestServiceInterface } from '#application/interfaces/FacilityRequestServiceInterface.ts';
+import { FacilityRequestService } from '#application/services/FacilityRequestService.ts';
+import { FacilityRequestDTO } from '#application/dto/FacilityRequestDTO.ts';
+import { FacilityRequestStatus } from '#domain/enums/facilityRequest.ts';
 
 
 export class BankAccountFacilityService implements BankAccountFacilityServiceInterface {
@@ -27,17 +31,20 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
   private bankAccountRepository: BankAccountRepositoryInterface;
   private facilityTemplateRepository: FacilityTemplateRepositoryInterface;
   private userRepository: UserRepositoryInterface;
+  private facilityRequestService: FacilityRequestServiceInterface;
 
   constructor(
     bankAccountFacilityRepository: BankAccountFacilityRepositoryInterface = new BankAccountFacilityRepository(),
     bankAccountRepository: BankAccountRepositoryInterface = new BankAccountRepository(),
     facilityTemplateRepository: FacilityTemplateRepositoryInterface = new FacilityTemplateRepository(),
     userRepository: UserRepositoryInterface = new UserRepository(),
+    facilityRequestService: FacilityRequestServiceInterface = new FacilityRequestService(),
   ) {
     this.bankAccountFacilityRepository = bankAccountFacilityRepository;
     this.bankAccountRepository = bankAccountRepository;
     this.facilityTemplateRepository = facilityTemplateRepository;
     this.userRepository = userRepository;
+    this.facilityRequestService = facilityRequestService;
   };
 
   async findById(id: string): Promise<BankAccountFacilityDTO> {
@@ -79,7 +86,14 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
     const facilityFieldAmountRecordId = this.getFacilityAmountFieldId(facilityFields);
     const facilityCategoryKey = this.validateFacilityType(facilitiesCategory.key);
     const userFacilityCategoryLimit = this.getFacilityMaxAllowed(userCredit, facilityCategoryKey);
+    const addFacilityRequest = await this.createSingleFacilityRequestForBankAccountFacilities(inQuery.userId);
 
+    /**
+     * TODO:
+     * 1) If one of bankFacility fails we should delete FacilityRequest
+     * 2) If one of bankFacility fails we should delete all other bankFacility records
+     * 3) Registering Bank Facility is Atomicity so it should be all register or none of them can be register
+     */
     return await Promise.all(
       command.data.map(async (bankAccountFacility) => {
         this.validateUserAmountRequest(
@@ -87,6 +101,9 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
           facilityFieldAmountRecordId,
           userFacilityCategoryLimit,
         );
+
+        bankAccountFacility.facilityRequestId = addFacilityRequest.id;
+
         return this.createSingleBankAccountFacility(bankAccountFacility);
       })
     );
@@ -163,6 +180,21 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
 
     if (userAmountRequest > userFacilityCategoryLimit)
       throw new ApiError(httpStatus.BAD_REQUEST, 'مبلغ درخواستی از بانک بیش از اعتبار کاربر می باشد.', 'Error');
+  };
+
+  private async createSingleFacilityRequestForBankAccountFacilities(userId: string): Promise<FacilityRequestDTO> {
+    const command = {
+      userId: userId,
+      status: FacilityRequestStatus.waitingForSupport,
+      isActive: true,
+    };
+
+    const addFacilityRequest = await this.facilityRequestService.create(command);
+
+    if (!addFacilityRequest)
+      throw new ApiError(httpStatus.INTERNAL_SERVER_ERROR, 'خطا در هنگام ایجاد درخواست تسهیلاتی کاربر.', 'Error');
+
+    return addFacilityRequest;
   };
 
   // ── مسئولیت: ساخت و ذخیره یک نهاد تسهیلات حساب بانکی ──

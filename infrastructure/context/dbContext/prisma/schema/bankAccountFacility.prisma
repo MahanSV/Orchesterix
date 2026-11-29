@@ -1,11 +1,13 @@
 model BankAccountFacility {
-  id              String   @unique
-  value           String
-  createdAt       DateTime @default(now())
-  updatedAt       DateTime @updatedAt
-  bankAccountId   String
-  facilityFieldId String
+  id                String   @unique
+  value             String
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+  bankAccountId     String
+  facilityFieldId   String
+  facilityRequestId String
 
-  bankAccount   BankAccount   @relation(fields: [bankAccountId], references: [id])
-  facilityField FacilityField @relation(fields: [facilityFieldId], references: [id])
+  bankAccount     BankAccount     @relation(fields: [bankAccountId], references: [id])
+  facilityField   FacilityField   @relation(fields: [facilityFieldId], references: [id])
+  facilityRequest FacilityRequest @relation(fields: [facilityRequestId], references: [id])
 }

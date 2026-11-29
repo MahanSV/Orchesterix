@@ -3,6 +3,7 @@ import { extendZodWithOpenApi } from '@asteasolutions/zod-to-openapi';
 import { bankAccountDTOSchema } from '#webhost/validators/bankAccount.ts';
 import { ticketDTOSchema } from '#webhost/validators/ticket.ts';
 import { userInqueryDTOSchema } from '#webhost/validators/userInquery.ts';
+import { facilityRequestDTOSchema } from '#webhost/validators/facilityRequest.ts';
 
 extendZodWithOpenApi(z);
 
@@ -59,6 +60,9 @@ const userDTOSchema = z.object({
     .nullable()
     .optional(),
   userInqueries: z.array(z.lazy((): z.ZodType => userInqueryDTOSchema))
+    .nullable()
+    .optional(),
+  facilityRequests: z.array(z.lazy((): z.ZodType => facilityRequestDTOSchema))
     .nullable()
     .optional(),
 }).openapi('userDTOSchema');

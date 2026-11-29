@@ -3,6 +3,7 @@ export type createBankAccountFacilityCommand = {
   value: string;
   bankAccountId: string;
   facilityFieldId: string;
+  facilityRequestId: string;
 };
 
 export type createBankAccountFacilityListCommand = {
