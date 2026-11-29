@@ -142,15 +142,19 @@ class TicketController {
   };
 
   public staffClosingTicket = async (req: Request, res: Response): Promise<any> => {
-    const id = req.body.id;
-    const staffId = req.body.staffId;
+    try {
+      const id = req.params.id;
+      const staffId = req.body.staffId;
 
-    const ticket = await this.ticketService.staffClosingTicket(id, staffId);
+      const ticket = await this.ticketService.staffClosingTicket(id, staffId);
 
-    res.status(httpStatus.OK).send({
-      message: 'تیکت با موفقیت بسته شد.',
-      ticket
-    });
+      res.status(httpStatus.OK).send({
+        message: 'تیکت با موفقیت بسته شد.',
+        ticket
+      });
+    } catch (error) {
+      throw error;
+    }
   };
 }
 
