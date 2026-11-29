@@ -1,0 +1,26 @@
+model Ticket {
+  id          String       @unique
+  title       String
+  description String
+  attachment  String?
+  answer      Json?
+  status      ticketStatus
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+  closedAt    DateTime?
+  userId      String
+  staffId     String?      @unique
+
+  user  User   @relation(fields: [userId], references: [id])
+  staff Staff? @relation(fields: [staffId], references: [id])
+}
+
+enum ticketStatus {
+  OPEN
+  IN_PROGRESS
+  WAITING_FOR_USER
+  WAITING_FOR_INTERNAL_UNIT
+  RESOLVED
+  CLOSED
+  CANCELLED
+}
