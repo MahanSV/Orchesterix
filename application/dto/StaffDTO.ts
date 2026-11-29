@@ -1,5 +1,6 @@
 import { StaffRole, StaffStatus } from '#domain/enums/staff.ts';
 import { TicketDTO } from '#application/dto/TicketDTO.ts';
+import { FacilityRequestDTO } from '#application/dto/FacilityRequestDTO.ts';
 
 export interface StaffDTO {
   id: string;
@@ -12,6 +13,7 @@ export interface StaffDTO {
   createdAt: Date;
   updatedAt: Date;
   ticket?: TicketDTO;
+  facilityRequests?: FacilityRequestDTO;
 }
 
 export interface StaffLoginDTO {

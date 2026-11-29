@@ -1,18 +1,12 @@
 import BaseModel from '#models/base/baseModel.ts';
 import User, { UserSnapshotParams } from '#models/User.ts';
 import Staff, { StaffSnapshotParams } from '#models/Staff.ts';
+import { FacilityRequestStatus } from '#domain/enums/facilityRequest.ts';
 
-export enum facilityRequestStatus {
-  waitingForSupport = 'WAITING_FOR_SUPPORT',
-  waitingForManager = 'WAITING_FOR_MANAGER',
-  rejectedBySupport = 'REJECTED_BY_SUPPORT',
-  rejectedByManager = 'REJECTED_BY_MANAGER',
-  accepted = 'ACCEPTED'
-}
 
 export interface FacilityRequestConstructorParams {
   id: string;
-  status: facilityRequestStatus;
+  status: FacilityRequestStatus;
   isActive: boolean;
   staffAnswer?: string
   createdAt: Date;
@@ -23,7 +17,7 @@ export interface FacilityRequestConstructorParams {
 
 export interface FacilityRequestSnapshotParams {
   id: string;
-  status: facilityRequestStatus;
+  status: FacilityRequestStatus;
   isActive: boolean;
   staffAnswer?: string
   createdAt: Date;
@@ -35,7 +29,7 @@ export interface FacilityRequestSnapshotParams {
 }
 
 class FacilityRequest extends BaseModel {
-  private _status!: facilityRequestStatus;
+  private _status!: FacilityRequestStatus;
   private _isActive!: boolean;
   private _staffAnswer?: string
   private _createdAt!: Date;
