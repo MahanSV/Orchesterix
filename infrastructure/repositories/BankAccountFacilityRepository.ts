@@ -88,5 +88,5 @@ export default class BankAccountFacilityRepository extends BaseRepository<BankAc
       facilityFieldId: entity.facilityFieldId,
       facilityRequestId: entity.facilityRequestId,
     };
-  }
+  };
 }
