@@ -84,10 +84,10 @@ const getAllFacilityRequestWithFilterRequestSchema = z.object({
     .optional()
     .nullable(),
 
-  page: z.number()
+  page: z.string()
     .min(1, {error: 'شماره صفحه درخواستی نمیتواند کمتر از 1 باشد.'}),
 
-  limit: z.number()
+  limit: z.string()
     .min(1, {error: 'تعداد آیتم درخواستی نمیتواند کمتر از 1 باشد.'})
     .max(10, {error: 'تعداد آیتم درخواستی نمیتواند بیشتر از 10 باشد.'}),
 

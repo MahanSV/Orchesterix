@@ -29,8 +29,8 @@ const getAllFilteredBankAccountFacilitiesForAdminSchema = z.object({
     .nullable(),
 
   mobile: z.string()
-    .min(12,  { error: "شماره تلفن نمیتواند کمتر از 12 رقم باشد." })
-    .max(12,  { error: "شماره تلفن نمیتواند بیشتر از 12 رقم باشد." })
+    .min(11,  { error: "شماره تلفن نمیتواند کمتر از 11 رقم باشد." })
+    .max(11,  { error: "شماره تلفن نمیتواند بیشتر از 11 رقم باشد." })
     .optional()
     .nullable(),
 
