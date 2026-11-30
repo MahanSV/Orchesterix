@@ -32,7 +32,7 @@ export class FacilityRequestMapper {
        single `FacilityTemplate` object containing the relevant fields.
   */
 
-  public static toDTOList(entities: FacilityRequestDTO[]) {
-    entities.map(entity => this.toDTO(entity));
+  public static toDTOList(entities: FacilityRequest[]): FacilityRequestDTO[] {
+    return entities.map(entity => this.toDTO(entity));
   };
 }
