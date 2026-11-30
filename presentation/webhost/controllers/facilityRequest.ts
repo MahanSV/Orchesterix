@@ -82,9 +82,9 @@ class FacilityRequestController {
   public getAllFacilityRequestWithFilter = async (req: Request, res: Response): Promise<any> => {
     try {
       const query = {
-        userNationalId: req.query.userNationalId,
+        userNationalId: req.query.userNationalId as string | undefined,
         status: req.query.status as FacilityRequestStatus | undefined,
-        isActive: req.query.isActive,
+        isActive: req.query.isActive as boolean | undefined,
         page: Number(req.query.page) || 1,
         limit:  Number(req.query.limit) || 10,
         sortOrder: req.query.sortOrder as 'asc' | 'desc',
