@@ -10,18 +10,9 @@ const staffRole = z.enum(['Admin', 'Support', 'Manager']);
 const staffStatus = z.enum(['Active','Inactive']);
 
 const loginStaffSchema = z.object({
-  id: z.string(),
-  name: z.string(),
-  lastName: z.string(),
   nationalId: z.string(),
-  role: staffRole,
-  status: staffStatus,
   password: z.string(),
-  createdAt: z.date(),
-  updatedAt: z.date(),
-  ticket: z.lazy((): z.ZodType => ticketDTOSchema)
-    .nullable()
-    .optional(),
+  role: staffRole,
 });
 
 const createStaff = z.object({

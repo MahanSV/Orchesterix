@@ -75,6 +75,7 @@ class BankAccount extends BaseModel {
     static createFromSnapshot(snapshot: BankAccountSnapshotParams): BankAccount {
         const bankAccount = new BankAccount();
 
+        bankAccount.id = snapshot.id;
         bankAccount.accountHolderName = snapshot.accountHolderName;
         bankAccount.shebaId = snapshot.shebaId;
         bankAccount.cardNumber = snapshot.cardNumber;

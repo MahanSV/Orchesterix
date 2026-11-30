@@ -461,7 +461,65 @@ api.get(
 );
 
 api.patch(
-  '/:id',
+  '/:id/close',
+  {
+    tags: ['Ticket'],
+    request: {
+      params: staffClosingTicketSchema.pick({ id: true }),
+      body: {
+        description: 'update Ticket status',
+        content: {
+          'application/json': { schema:  staffClosingTicketSchema.omit({ id: true }) }
+        }
+      }
+    },
+    responses: {
+      200: {
+        description: 'delete Ticket',
+        content: {
+          'application/json': { schema: ticketDTOSchema }
+        }
+      },
+      400: {
+        description: 'Bad Request',
+        content: {
+          'application/json': {
+            schema: errorSchema
+          }
+        },
+      },
+      401: {
+        description: 'Unauthenticated',
+        content: {
+          'application/json': { schema: errorSchema }
+        }
+      },
+      404: {
+        description: 'Not Found',
+        content: {
+          'application/json': {
+            schema: errorSchema
+          }
+        },
+      },
+      500: {
+        description: 'Internal Server Error',
+        content: {
+          'application/json': {
+            schema: z.object({
+              error: z.string()
+            })
+          }
+        }
+      }
+    }
+  },
+  // authenticate,
+  TicketController.staffClosingTicket
+);
+
+api.patch(
+  '/:id/status',
   {
     tags: ['Ticket'],
     request: {
@@ -516,63 +574,6 @@ api.patch(
   },
   // authenticate,
   TicketController.changeTicketStatus
-);
-
-api.patch(
-  '/close',
-  {
-    tags: ['Ticket'],
-    request: {
-      body: {
-        description: 'update Ticket status',
-        content: {
-          'application/json': { schema:  staffClosingTicketSchema }
-        }
-      }
-    },
-    responses: {
-      200: {
-        description: 'delete Ticket',
-        content: {
-          'application/json': { schema: ticketDTOSchema }
-        }
-      },
-      400: {
-        description: 'Bad Request',
-        content: {
-          'application/json': {
-            schema: errorSchema
-          }
-        },
-      },
-      401: {
-        description: 'Unauthenticated',
-        content: {
-          'application/json': { schema: errorSchema }
-        }
-      },
-      404: {
-        description: 'Not Found',
-        content: {
-          'application/json': {
-            schema: errorSchema
-          }
-        },
-      },
-      500: {
-        description: 'Internal Server Error',
-        content: {
-          'application/json': {
-            schema: z.object({
-              error: z.string()
-            })
-          }
-        }
-      }
-    }
-  },
-  // authenticate,
-  TicketController.staffClosingTicket
 );
 
 export default router;

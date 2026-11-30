@@ -78,8 +78,8 @@ export class FacilityRequestService implements FacilityRequestServiceInterface {
 
     if (!facilityRequest) throw new ApiError(httpStatus.NOT_FOUND, 'درخواست تسهیلاتی کاربر یافت نشد.', 'Error');
 
-    if (facilityRequest.isActive)
-      throw new ApiError(httpStatus.BAD_REQUEST, 'در خوست تسهیلاتی کاربر غیر فعال است.', 'Error');
+    if (!facilityRequest.isActive)
+      throw new ApiError(httpStatus.BAD_REQUEST, 'درخواست تسهیلاتی کاربر غیر فعال است.', 'Error');
 
     const deActiveRequest = await this.facilityRequestRepository.deActiveFacilityRequest(id);
 

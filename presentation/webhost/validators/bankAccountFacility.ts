@@ -29,14 +29,14 @@ const getAllFilteredBankAccountFacilitiesForAdminSchema = z.object({
     .nullable(),
 
   mobile: z.string()
-    .min(12,  { error: "شماره تلفن نمیتواند کمتر از 12 رقم باشد." })
-    .max(12,  { error: "شماره تلفن نمیتواند بیشتر از 12 رقم باشد." })
+    .min(11,  { error: "شماره تلفن نمیتواند کمتر از 11 رقم باشد." })
+    .max(11,  { error: "شماره تلفن نمیتواند بیشتر از 11 رقم باشد." })
     .optional()
     .nullable(),
 
-  page: z.number().min(1, { error: "نمیتوان صفحه کمتر از 1 انتخاب کرد."}),
+  page: z.string().min(1, { error: "نمیتوان صفحه کمتر از 1 انتخاب کرد."}),
 
-  limit: z.number().min(1).max(50, { error: "تعداد آیتم های درخواستی نمیتواند بیشتر از 50 تا همزمان باشد." }) ,
+  limit: z.string().min(1).max(50, { error: "تعداد آیتم های درخواستی نمیتواند بیشتر از 50 تا همزمان باشد." }) ,
 
   sortOrder: z.enum(['asc', 'desc'], { error: "ترتیب باید یکی از مقادیر asc یا desc باشد"}),
 });

@@ -62,7 +62,7 @@ api.post(
       }
     }
   },
-  authenticate,
+  // authenticate,
   validate(createStaff),
   StaffController.createStaff
 );
@@ -119,7 +119,7 @@ api.post(
       }
     }
   },
-  authenticate,
+  // authenticate,
   validate(loginStaffSchema),
   StaffController.login
 );

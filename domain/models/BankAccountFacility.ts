@@ -61,6 +61,7 @@ class BankAccountFacility extends BaseModel {
     static createFromSnapshot(snapshot: BankAccountFacilitySnapshotParams): BankAccountFacility {
         const bankAccountFacility = new BankAccountFacility();
 
+        bankAccountFacility.id = snapshot.id;
         bankAccountFacility.value = snapshot.value;
         bankAccountFacility.createdAt = snapshot.createdAt;
         bankAccountFacility.updatedAt = snapshot.updatedAt;
