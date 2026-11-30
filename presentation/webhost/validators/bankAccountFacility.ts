@@ -34,9 +34,9 @@ const getAllFilteredBankAccountFacilitiesForAdminSchema = z.object({
     .optional()
     .nullable(),
 
-  page: z.number().min(1, { error: "نمیتوان صفحه کمتر از 1 انتخاب کرد."}),
+  page: z.string().min(1, { error: "نمیتوان صفحه کمتر از 1 انتخاب کرد."}),
 
-  limit: z.number().min(1).max(50, { error: "تعداد آیتم های درخواستی نمیتواند بیشتر از 50 تا همزمان باشد." }) ,
+  limit: z.string().min(1).max(50, { error: "تعداد آیتم های درخواستی نمیتواند بیشتر از 50 تا همزمان باشد." }) ,
 
   sortOrder: z.enum(['asc', 'desc'], { error: "ترتیب باید یکی از مقادیر asc یا desc باشد"}),
 });
