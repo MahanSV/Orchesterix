@@ -7,7 +7,6 @@ class RedisDataModel<T = unknown> {
 
   static create<T>(data: T, specification: string): RedisDataModel<T> {
     if (!specification)
-    // @TODO : fix error types
     { throw new Error('مشخصه اطلاعات باید پر باشد'); }
 
     const dataModel = new RedisDataModel<T>();
@@ -23,8 +22,7 @@ class RedisDataModel<T = unknown> {
     const dataModel = JSON.parse(jsonDataModel);
 
     if (!dataModel?._specification || !dataModel?._data || !dataModel?._creationDateTime)
-    // @TODO : fix error types
-    { throw new Error('دیتای اولیه برای ساختن شیئ مدل ردیس کامل نمیباشد'); }
+     throw new Error('دیتای اولیه برای ساختن شیئ مدل ردیس کامل نمیباشد');
 
     const redisDateModel = new RedisDataModel<T>();
     redisDateModel._data = dataModel._data;
@@ -40,8 +38,7 @@ class RedisDataModel<T = unknown> {
 
   set data(value: T) {
     if (!value)
-    // @TODO : fix error types
-    { throw new Error('اطلاعات ثبتی نمیتواند خالی باشد '); }
+     throw new Error('اطلاعات ثبتی نمیتواند خالی باشد ');
 
     this._data = value;
   }

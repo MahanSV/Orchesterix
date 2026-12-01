@@ -1,7 +1,7 @@
 import nodeJose from 'node-jose';
 import env from "#substructure/env.ts";
 
-const {JWK, JWE, parse} = nodeJose
+const {JWK, JWE, parse} = nodeJose;
 const generateJWSToken = async (raw: any, format: string = 'compact', contentAlg: string = "A256GCM", alg: string = "RSA-OAEP"): Promise<string> => {
     // const _publicKey = readFileFromRoot('tokenEncryptingKey.txt')
     const _publicKey = env.tokenEncryptingKey;
@@ -10,7 +10,7 @@ const generateJWSToken = async (raw: any, format: string = 'compact', contentAlg
     const encrypted = await JWE.createEncrypt({format: format as "compact" | "general" | "flattened", contentAlg, fields: {alg}}, publicKey)
         .update(buffer).final();
     return encrypted;
-}
+};
 
 const decryptJWSToken = async (encryptedBody: any): Promise<string> => {
     // const _privateKey = readFileFromRoot('tokenDecryptingKey.txt');
@@ -21,10 +21,10 @@ const decryptJWSToken = async (encryptedBody: any): Promise<string> => {
     let decryptedVal = await outPut.perform(keystore);
     let claims = Buffer.from((decryptedVal as any).plaintext).toString();
     return claims;
-}
+};
 
 export {
     // eslint-disable-next-line import/prefer-default-export
     generateJWSToken,
     decryptJWSToken
-}
+};

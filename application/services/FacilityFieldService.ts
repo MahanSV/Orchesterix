@@ -33,5 +33,5 @@ export class FacilityFieldService implements FacilityFieldServiceInterface {
       throw new ApiError(httpStatus.INTERNAL_SERVER_ERROR, 'خطا در هنگام ایجاد فیلد رفاهی.', 'Error');
 
     return FacilityFieldMapper.toDTO(facilityFieldEntity);
-  }
+  };
 }
