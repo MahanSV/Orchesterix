@@ -209,7 +209,6 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
     return BankAccountFacilityMapper.toDTO(bankAccountFacilityEntity);
   };
 
-  // TODO: This method has bug to validate bank Account's
   private async validateBankAccountAndFacilityFieldIds(command: createBankAccountFacilityCommand[], userId: string, facilityFields: FacilityField[]): Promise<boolean> {
     const user = await this.userRepository.getUserWithBankAccounts(userId);
 
