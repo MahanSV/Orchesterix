@@ -88,25 +88,26 @@ export class BankAccountFacilityService implements BankAccountFacilityServiceInt
     const userFacilityCategoryLimit = this.getFacilityMaxAllowed(userCredit, facilityCategoryKey);
     const addFacilityRequest = await this.createSingleFacilityRequestForBankAccountFacilities(inQuery.userId);
 
-    /**
-     * TODO:
-     * 1) If one of bankFacility fails we should delete FacilityRequest
-     * 2) If one of bankFacility fails we should delete all other bankFacility records
-     * 3) Registering Bank Facility is Atomicity so it should be all register or none of them can be register
-     */
-    return await Promise.all(
-      command.data.map(async (bankAccountFacility) => {
-        this.validateUserAmountRequest(
-          bankAccountFacility,
-          facilityFieldAmountRecordId,
-          userFacilityCategoryLimit,
-        );
+    try {
+      return await Promise.all(
+        command.data.map(async (bankAccountFacility) => {
+          this.validateUserAmountRequest(
+            bankAccountFacility,
+            facilityFieldAmountRecordId,
+            userFacilityCategoryLimit,
+          );
 
-        bankAccountFacility.facilityRequestId = addFacilityRequest.id;
+          bankAccountFacility.facilityRequestId = addFacilityRequest.id;
 
-        return this.createSingleBankAccountFacility(bankAccountFacility);
-      })
-    );
+          return this.createSingleBankAccountFacility(bankAccountFacility);
+        })
+      );
+    }
+    catch (error) {
+      await this.facilityRequestService.deleteRequestAndBankAccountFacility(addFacilityRequest.id);
+
+      throw error;
+    }
   };
 
   // ── مسئولیت: اعتبارسنجی کاربر و دریافت استعلامات بانکی ──

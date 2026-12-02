@@ -17,4 +17,5 @@ export interface FacilityRequestRepositoryInterface {
     page: number,
     totalPages: number,
   }>;
+  deleteRequestAndBankAccountFacility(id: string): Promise<void>
 }

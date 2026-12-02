@@ -83,7 +83,7 @@ class AccountActivityWorker {
   };
 
   public async geUserAccountActivity(nationalId: string) {
-    // TODO: Need's to fix.
+    // Need's to fix.
     const user = await this.getUserByNationalId(nationalId);
 
     if (!user)

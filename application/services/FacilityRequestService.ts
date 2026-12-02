@@ -33,7 +33,7 @@ export class FacilityRequestService implements FacilityRequestServiceInterface {
     if (!facilityRequest)
       throw new ApiError(httpStatus.NOT_FOUND, 'درخواست تسهیلاتی مورد نظر یافت نشد.', 'Error');
 
-    return FacilityRequestMapper.toDTO(facilityRequest);
+    return FacilityRequestMapper.toDTOWithGroupedFacilityData(facilityRequest);
   };
 
   async create(command: createFacilityRequestCommand): Promise<FacilityRequestDTO> {
@@ -125,5 +125,14 @@ export class FacilityRequestService implements FacilityRequestServiceInterface {
       page: result.page,
       totalPages: result.totalPages,
     };
+  };
+
+  async deleteRequestAndBankAccountFacility(id: string): Promise<void> {
+    const facilityRequest = await this.facilityRequestRepository.checkExist(id);
+
+    if (!facilityRequest)
+      throw new ApiError(httpStatus.NOT_FOUND, 'درخواست تسهیلاتی کاربر یافت نشد.', 'Error');
+
+    await this.facilityRequestRepository.deleteRequestAndBankAccountFacility(id);
   };
 }
