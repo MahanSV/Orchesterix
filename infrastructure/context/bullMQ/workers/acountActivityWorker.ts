@@ -94,7 +94,7 @@ class AccountActivityWorker {
 
     let totalTurnover: number = 0;
 
-    const result = await Promise.all(
+    /*const result = await Promise.all(
       user.bankAccounts?.map(async (bankAccount) => {
          const shebaId = bankAccount.shebaId;
 
@@ -110,7 +110,7 @@ class AccountActivityWorker {
 
     await this.createUserInqueryTurnover(user.id, totalTurnover);
 
-    return result;
+    return result;*/
   };
 }
 
