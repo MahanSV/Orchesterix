@@ -153,6 +153,24 @@ export class FacilityRequestRepository extends BaseRepository<FacilityRequest> i
     };
   };
 
+  async deleteRequestAndBankAccountFacility(id: string): Promise<void> {
+    await prisma.$transaction(async (tx) => {
+
+      await tx.bankAccountFacility.deleteMany({
+        where: {
+          facilityRequestId: id,
+        },
+      });
+
+      await tx.facilityRequest.delete({
+        where: {
+          id,
+        },
+      });
+
+    });
+  };
+
   createForFacilityRequestSchema(entity: FacilityRequest) {
     return {
       id: entity.id,
@@ -164,5 +182,5 @@ export class FacilityRequestRepository extends BaseRepository<FacilityRequest> i
       userId: entity.userId,
       staffId: entity?.staffId,
     };
-  }
+  };
 }
