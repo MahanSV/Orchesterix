@@ -66,6 +66,16 @@ export async function setupWorkers(): Promise<void> {
 
             await job.log(serializedResult ?? String(result));
           }
+          else if (queueName === 'Point') {
+            const serializedResult = JSON.stringify(
+              result,
+              (_, value) =>
+                typeof value === 'bigint' ? value.toString() : value,
+              2
+            );
+
+            await job.log(serializedResult ?? String(result));
+          }
           else {
             const serializedResult =
               JSON.stringify(result, null, 2) ?? String(result);
