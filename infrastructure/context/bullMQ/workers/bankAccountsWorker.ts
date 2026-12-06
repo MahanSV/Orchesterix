@@ -74,7 +74,9 @@ class BankAccountsWorker {
 
     const data = await this.getBankAccounts();
 
-     return await Promise.all(
+    let totalTurnover = 0;
+
+     const savedBankAccounts = await Promise.all(
        data?.data?.map(async (bankAccount) => {
          const command: createBankAccountCommand = {
            accountHolderName: bankAccount.fullName,
@@ -90,6 +92,12 @@ class BankAccountsWorker {
          };
 
          const bankAccountEntity = BankAccountFactory.create(command);
+
+         if (command.turnover) {
+           const userBankTurnover = Number(command.turnover);
+
+           totalTurnover+=userBankTurnover;
+         }
 
          const dataModel = await prisma.bankAccount.upsert({
            where: {
@@ -126,6 +134,20 @@ class BankAccountsWorker {
          return dataModel && BankAccount.createFromSnapshot(dataModel);
        })
      );
+
+     const updateUserTurnover = await prisma.userInquery.update({
+       where: {
+         userId: user.id,
+       },
+       data: {
+         totalTurnover: totalTurnover
+       }
+     });
+
+     if (!updateUserTurnover)
+       throw new Error('Failed to update user totalTurnover by bankAccounts');
+
+     return savedBankAccounts;
   };
 }
 
